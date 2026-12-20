@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IMPERIAL — AUTHME MANAGER</title>
+  <meta name="description" content="Panel administrasi AuthMe khusus admin server Minecraft Imperial Hardcore." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Loading Overlay -->
+  <div id="boot-screen" class="boot-screen">
+    <div class="boot-card">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 2L31 7.5V17.5C31 25.3 25.5 31.6 18 34C10.5 31.6 5 25.3 5 17.5V7.5L18 2Z" fill="#18181C" stroke="#DC2626" stroke-width="2"/>
+          <path d="M12.5 22.5L11.5 14L15.8 17.2L18 12.2L20.2 17.2L24.5 14L23.5 22.5H12.5Z" fill="#DC2626"/>
+          <rect x="12.5" y="24" width="11" height="2" rx="1" fill="#F4F4F5"/>
+        </svg>
+      </div>
+      <p class="boot-text">Memeriksa sesi admin...</p>
+    </div>
+  </div>
+
+  <!-- Login View -->
+  <main id="login-view" class="auth-shell hidden">
+    <section class="auth-card" aria-labelledby="login-title">
+      <div class="auth-brand">
+        <div class="brand-mark brand-mark--lg" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 2L31 7.5V17.5C31 25.3 25.5 31.6 18 34C10.5 31.6 5 25.3 5 17.5V7.5L18 2Z" fill="#18181C" stroke="#DC2626" stroke-width="2"/>
+            <path d="M12.5 22.5L11.5 14L15.8 17.2L18 12.2L20.2 17.2L24.5 14L23.5 22.5H12.5Z" fill="#DC2626"/>
+            <rect x="12.5" y="24" width="11" height="2" rx="1" fill="#F4F4F5"/>
+          </svg>
+        </div>
+        <h1 id="login-title" class="brand-name">IMPERIAL</h1>
+        <p class="brand-subtitle">AUTHME MANAGER</p>
+        <p class="brand-caption">Akses khusus administrator Imperial Hardcore</p>
+      </div>
+
+      <div id="login-config-warning" class="alert alert-error hidden" role="alert"></div>
+      <div id="login-error" class="alert alert-error hidden" role="alert"></div>
+
+      <form id="login-form" class="form-stack" autocomplete="off">
+        <div class="field">
+          <label for="admin-password" class="field-label">Password Admin</label>
+          <input
+            id="admin-password"
+            name="password"
+            type="password"
+            class="input"
+            placeholder="Masukkan password admin"
+            required
+            autocomplete="current-password"
+          />
+        </div>
+        <button id="login-submit" type="submit" class="btn btn-primary btn-full">
+          <span class="btn-label">Masuk ke Dashboard</span>
+          <span class="spinner hidden" aria-hidden="true"></span>
+        </button>
+      </form>
+
+      <p class="auth-footer">IMPERIAL HARDCORE &bull; Protected Admin Access</p>
+    </section>
+  </main>
+
+  <!-- Dashboard View -->
+  <div id="dashboard-view" class="app-shell hidden">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="topbar-brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M18 2L31 7.5V17.5C31 25.3 25.5 31.6 18 34C10.5 31.6 5 25.3 5 17.5V7.5L18 2Z" fill="#18181C" stroke="#DC2626" stroke-width="2"/>
+              <path d="M12.5 22.5L11.5 14L15.8 17.2L18 12.2L20.2 17.2L24.5 14L23.5 22.5H12.5Z" fill="#DC2626"/>
+              <rect x="12.5" y="24" width="11" height="2" rx="1" fill="#F4F4F5"/>
+            </svg>
+          </div>
+          <div>
+            <div class="topbar-title">IMPERIAL</div>
+            <div class="topbar-subtitle">AUTHME MANAGER</div>
+          </div>
+        </div>
+        <button id="logout-btn" type="button" class="btn btn-ghost">
+          Logout
+        </button>
+      </div>
+    </header>
+
+    <main class="main-container">
+      <section class="intro-block">
+        <h1 class="page-title">AUTHME MANAGER</h1>
+        <p class="page-desc">
+          Cari akun pemain Imperial Hardcore untuk meninjau informasi AuthMe atau melakukan reset password secara manual.
+        </p>
+      </section>
+
+      <div id="ptero-warning" class="alert alert-warning hidden" role="alert"></div>
+
+      <!-- Search Card -->
+      <section class="card search-card" aria-label="Pencarian Akun Pemain">
+        <form id="search-form" class="search-row" autocomplete="off">
+          <div class="search-input-wrap">
+            <label for="player-username" class="sr-only">Username Minecraft</label>
+            <input
+              id="player-username"
+              type="text"
+              class="input"
+              placeholder="Masukkan username Minecraft (contoh: Steve)"
+              minlength="3"
+              maxlength="16"
+              pattern="[a-zA-Z0-9_]{3,16}"
+              required
+            />
+          </div>
+          <button id="search-btn" type="submit" class="btn btn-primary search-btn">
+            <span class="btn-label">Cari Akun</span>
+            <span class="spinner hidden" aria-hidden="true"></span>
+          </button>
+        </form>
+      </section>
+
+      <!-- Search Feedback -->
+      <div id="search-error" class="alert alert-error hidden" role="alert"></div>
+
+      <!-- Player Card -->
+      <section id="player-section" class="card player-card hidden" aria-live="polite">
+        <div class="player-header">
+          <div>
+            <p class="eyebrow">Informasi Akun Pemain</p>
+            <h2 id="player-name" class="player-name">-</h2>
+          </div>
+          <span id="player-status-badge" class="badge badge-success">Terdaftar</span>
+        </div>
+
+        <div class="action-tabs" role="tablist" aria-label="Tindakan Akun">
+          <button
+            id="tab-view"
+            type="button"
+            class="tab-btn active"
+            role="tab"
+            aria-selected="true"
+          >
+            View Only
+          </button>
+          <button
+            id="tab-reset"
+            type="button"
+            class="tab-btn"
+            role="tab"
+            aria-selected="false"
+          >
+            Reset Password
+          </button>
+        </div>
+
+        <!-- View Only Panel -->
+        <div id="panel-view" class="tab-panel" role="tabpanel" aria-labelledby="tab-view">
+          <div class="readonly-note">
+            Mode <strong>View Only</strong> aktif. Tidak ada perubahan yang dilakukan pada database atau file AuthMe.
+          </div>
+
+          <dl class="info-grid">
+            <div class="info-item">
+              <dt>Username</dt>
+              <dd id="info-username" class="mono">-</dd>
+            </div>
+            <div class="info-item">
+              <dt>Status Registrasi</dt>
+              <dd id="info-status">-</dd>
+            </div>
+            <div class="info-item">
+              <dt>Tanggal Registrasi</dt>
+              <dd id="info-regdate">-</dd>
+            </div>
