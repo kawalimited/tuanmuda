@@ -1,0 +1,16 @@
+{
+  "name": "imperial-authme-manager",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Admin web panel untuk mengelola pencarian akun dan reset password AuthMe server Minecraft Imperial Hardcore.",
+  "type": "module",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "js-yaml": "^4.1.0",
+    "mysql2": "^3.11.4",
+    "sql.js": "^1.12.0"
+  }
+}
