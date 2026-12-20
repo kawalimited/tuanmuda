@@ -81,7 +81,12 @@ export default async function handler(req, res) {
       status: 'ERROR',
       username: rawUsername,
       ip,
-      meta: { code: err?.message || 'PTERODACTYL_ERROR' },
+      meta: {
+        code: err?.message || 'PTERODACTYL_ERROR',
+        httpStatus: Number.isInteger(err?.status) ? err.status : null,
+        endpoint: err?.endpoint || null,
+        apiMessage: typeof err?.apiMessage === 'string' ? err.apiMessage : null,
+      },
     });
     return sendJson(res, pteroMapped.status, { error: pteroMapped.message });
   }
