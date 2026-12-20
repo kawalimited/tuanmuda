@@ -178,3 +178,96 @@
               <dt>Tanggal Registrasi</dt>
               <dd id="info-regdate">-</dd>
             </div>
+            <div class="info-item">
+              <dt>Email Akun</dt>
+              <dd id="info-email">-</dd>
+            </div>
+          </dl>
+
+          <div id="extra-info-wrap" class="extra-block hidden">
+            <h3 class="extra-title">Informasi Tambahan</h3>
+            <dl id="extra-info-grid" class="info-grid"></dl>
+          </div>
+        </div>
+
+        <!-- Reset Password Panel -->
+        <div id="panel-reset" class="tab-panel hidden" role="tabpanel" aria-labelledby="tab-reset">
+          <div id="hash-unsupported-alert" class="alert alert-warning hidden" role="alert"></div>
+
+          <p class="reset-desc">
+            Password baru akan di-hash sesuai algoritma AuthMe yang terdeteksi (<span id="reset-algo-label" class="mono">-</span>) sebelum disimpan ke database (<span id="reset-backend-label" class="mono">-</span>). Password asli tidak pernah ditampilkan atau dicatat ke log.
+          </p>
+
+          <form id="reset-form" class="form-stack" autocomplete="off">
+            <div class="field">
+              <label for="new-password" class="field-label">Password Baru</label>
+              <input
+                id="new-password"
+                type="password"
+                class="input"
+                placeholder="Minimal 6 karakter"
+                minlength="6"
+                maxlength="64"
+                required
+                autocomplete="new-password"
+              />
+            </div>
+
+            <div class="field">
+              <label for="confirm-password" class="field-label">Konfirmasi Password Baru</label>
+              <input
+                id="confirm-password"
+                type="password"
+                class="input"
+                placeholder="Ulangi password baru"
+                minlength="6"
+                maxlength="64"
+                required
+                autocomplete="new-password"
+              />
+            </div>
+
+            <div id="reset-error" class="alert alert-error hidden" role="alert"></div>
+
+            <div class="reset-actions">
+              <button id="cancel-reset-btn" type="button" class="btn btn-ghost">
+                Batal
+              </button>
+              <button id="open-confirm-btn" type="submit" class="btn btn-danger">
+                Konfirmasi Reset Password
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span>IMPERIAL HARDCORE</span>
+      <span aria-hidden="true">&bull;</span>
+      <span>AUTHME MANAGER</span>
+    </footer>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div id="confirm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+    <div class="modal-card">
+      <h2 id="confirm-modal-title" class="modal-title">Konfirmasi Reset Password</h2>
+      <p class="modal-text">
+        Anda akan mengganti password AuthMe untuk akun <strong id="confirm-target-username" class="mono">-</strong>. Tindakan ini akan memperbarui hash password di database server.
+      </p>
+      <div class="modal-actions">
+        <button id="modal-cancel-btn" type="button" class="btn btn-ghost">
+          Batal
+        </button>
+        <button id="modal-confirm-btn" type="button" class="btn btn-danger">
+          <span class="btn-label">Ya, Reset Password</span>
+          <span class="spinner hidden" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>
